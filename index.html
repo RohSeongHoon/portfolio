@@ -684,6 +684,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .shot-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .shot-two img { aspect-ratio: 4 / 3; object-fit: cover; }
 .shot.phone img { width: auto; max-width: min(100%, 420px); }
+.shot-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 28px; }
+.shot-row.two { grid-template-columns: repeat(2, minmax(0, 180px)); margin-bottom: 0; }
+.shot-row img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
+.shot-row figcaption { grid-column: 1 / -1; font-size: 14px; line-height: 1.65; color: var(--muted); }
+@media (max-width: 640px) { .shot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .shot.mid img { max-width: 560px; }
 .t-row .shot { margin-top: 16px; }
 .child .shot { grid-column: 1 / -1; margin-top: 14px; }
@@ -736,6 +741,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <li><a href="#/addeep/site">서비스 소개 사이트</a></li>
         <li><a href="#/pknu">대학 모바일 앱 화면</a></li>
         <li><a href="#/side/cascade">외부 변화 영향 판정 엔진</a></li>
+        <li><a href="#/side/games">고양이 게임 세 편</a></li>
         <li><a href="#/side">사이드 프로젝트</a></li>
         <li><a href="#/addeep">애딥 서비스 구성</a></li>
       </ul>
@@ -799,6 +805,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <h2>사이드 프로젝트</h2>
     <ul>
       <li><a href="#/side/cascade"><span class="i-name">외부 변화 영향 판정 엔진 (cascade)</span><span class="i-desc">환율 같은 외부 변화가 회사의 손익과 현금흐름에 닿는 경로를 계산하는 엔진과 화면</span><span class="i-date">2026.08 – 진행 중</span></a></li>
+      <li><a href="#/side/games"><span class="i-name">고양이 게임 세 편 (Unity)</span><span class="i-desc">경영 게임 1편과 퍼즐 게임 2편으로, 규칙을 순수 C#으로 떼어 Unity 없이 검사하고 하네스로 에디터를 조종해 화면을 확인하며 만들고 있습니다</span><span class="i-date">2026.12 – 진행 중</span></a></li>
+      <li><span class="row"><span class="i-name">개인 AI 비서 앱 (모브리)</span><span class="i-desc">하루의 대화와 통화에서 약속·일정·할 일을 찾아 캘린더에 넣는 Flutter Android 앱</span><span class="i-date">2026.11 – 진행 중</span></span></li>
     
       <li><span class="row"><span class="i-name">여행 일정과 가계부 서버</span><span class="i-desc">JWT와 게스트 로그인을 지원하고, 일정을 여행·일·시간의 3단 구조로, 공개 범위를 3단계로 나눈 Spring Boot 서버</span><span class="i-date">2024.08 – 2024.09</span></span></li>
       <li><span class="row"><span class="i-name">운동 타이머 앱</span><span class="i-desc">타바타, 인터벌, 랩 타이머를 지원하는 Flutter 앱으로, Google Play와 App Store에 출시했습니다</span><span class="i-date">2025.04</span></span></li>
@@ -4161,11 +4169,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="p-head">
       <p class="label">개인 프로젝트</p>
       <h2>사이드 프로젝트</h2>
-      <p class="ctx">회사 업무와 별개로 직접 기획하고 개발한 프로젝트입니다. 진행 중인 cascade는 상세 페이지를 두었고, 이전에 만든 나머지 프로젝트는 목록으로만 적었습니다.</p>
+      <p class="ctx">회사 업무와 별개로 직접 기획하고 개발한 프로젝트입니다. 진행 중인 cascade와 고양이 게임 세 편은 상세 페이지를 두었고, 나머지 프로젝트는 목록으로만 적었습니다.</p>
     </div>
     <p class="fig-title flow-title">프로젝트</p>
     <div class="child-grid">
       <a class="child" href="#/side/cascade"><span class="c-k">외부 변화 영향 판정 엔진 (cascade)</span><span class="c-d">2026.08 – 진행 중, 환율 같은 외부 변화가 회사의 손익과 현금흐름에 닿는 경로를 계산하고, 같은 입력이면 같은 결과가 나오게 만든 판정 엔진</span></a>
+      <a class="child" href="#/side/games"><span class="c-k">고양이 게임 세 편 (Unity)</span><span class="c-d">2026.12 – 진행 중, 경영 게임 냥이 항구와 퍼즐 게임 냥냥 정류장, 냥이 우체국. 규칙을 순수 C#으로 떼어 Unity 없이 검사하고, 하네스로 에디터를 조종해 화면을 확인합니다</span></a>
+      <div class="child plain"><span class="c-k">개인 AI 비서 앱 (모브리)</span><span class="c-d">2026.11 – 진행 중, 켜 두면 하루의 대면 대화와 통화에서 약속·일정·할 일을 찾아 캘린더에 넣는 Flutter Android 앱입니다. 음성은 기기 안에서 글로 바꾸고 이름과 번호를 가린 뒤 정리하며, 원본 음성은 정리가 끝나면 지웁니다. 모브리가 대신 넣은 일정은 되돌릴 수 있습니다</span>
+        <figure class="shot-row two">
+          <img loading="lazy" src="img/movry-mv-1-home.jpg" width="360" height="744" alt="모브리 홈 화면, 오늘의 브리핑과 지금 확인할 일, 다음 일정">
+          <img loading="lazy" src="img/movry-mv-2-done.jpg" width="360" height="741" alt="모브리가 한 일 목록, 회의 일정 자동 등록과 되돌리기 버튼">
+          <figcaption>홈 화면과, 모브리가 한 일을 되돌릴 수 있는 목록입니다.</figcaption>
+        </figure>
+      </div>
       <div class="child plain"><span class="c-k">여행 일정과 가계부 서버</span><span class="c-d">2024.08 – 2024.09, JWT와 게스트 로그인을 지원하고, 일정을 여행·일·시간의 3단 구조로, 공개 범위를 3단계로 나눈 Spring Boot 서버</span></div>
       <div class="child plain"><span class="c-k">운동 타이머 앱</span><span class="c-d">2025.04, 타바타, 인터벌, 랩 타이머를 지원하는 Flutter 앱으로, Google Play와 App Store에 출시했습니다</span>
         <figure class="shot mid">
@@ -4177,7 +4193,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     </div>
   </section>
     <nav class="pager" aria-label="이전과 다음 페이지">
-      <a class="prev" href="#/side/cascade"><span class="pg-k">← 이전</span><span class="pg-t">외부 변화 영향 판정 엔진</span></a>
+      <a class="prev" href="#/side/games"><span class="pg-k">← 이전</span><span class="pg-t">고양이 게임 세 편</span></a>
       <a class="next" href="#/addeep"><span class="pg-k">다음 →</span><span class="pg-t">애딥 서비스 구성</span></a>
     </nav>
     <p class="kbd-hint">키보드 ← → 로 이전·다음 페이지로 이동할 수 있습니다.</p>
@@ -4397,10 +4413,154 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   </section>
     <nav class="pager" aria-label="이전과 다음 페이지">
       <a class="prev" href="#/pknu"><span class="pg-k">← 이전</span><span class="pg-t">대학 모바일 앱 화면</span></a>
+      <a class="next" href="#/side/games"><span class="pg-k">다음 →</span><span class="pg-t">고양이 게임 세 편</span></a>
+    </nav>
+    <p class="kbd-hint">키보드 ← → 로 이전·다음 페이지로 이동할 수 있습니다.</p>
+</article>
+<article class="view" data-route="side/games" data-title="고양이 게임 세 편" tabindex="-1">
+  <section class="project side-page" id="side-games">
+    <div class="p-head">
+      <p class="crumbs"><a href="#/side">사이드 프로젝트</a><span aria-hidden="true">/</span><span>고양이 게임 세 편</span></p>
+      <p class="label">개인 프로젝트, 2026.12 – 진행 중</p>
+      <h2>고양이 게임 세 편 (Unity)</h2>
+      <p class="scope">기획, 규칙 코드, 화면, 검사 도구를 혼자 만들고 있으며, 코드는 AI 에이전트(Claude)와 함께 작성합니다. 세 게임 모두 Android 세로 화면이고 아직 출시 전입니다.</p>
+      <p class="ctx">경영 게임 냥이 항구와 퍼즐 게임 냥냥 정류장, 냥이 우체국을 같은 구조로 만들었습니다. 게임 규칙은 Unity를 참조하지 않는 순수 C#에 두고, 화면 코드는 규칙을 그리기만 합니다. 그래서 규칙은 Unity 없이 검사 도구로 돌려 보고, 화면은 에디터 하네스로 시간을 빨리 감고 캡처를 찍어 확인합니다.</p>
+    </div>
+    <dl class="tldr" aria-label="요약">
+      <dt>한 일</dt><dd>게임 세 편의 기획과 구현, Unity 없이 규칙을 돌리는 검사 도구, 글로 된 명령으로 Unity 에디터를 조종하고 화면을 찍는 하네스를 만들었습니다.</dd>
+      <dt>언어</dt><dd>게임과 검사 도구는 C#, 그림·소리·검사 스크립트는 Python으로 만들었습니다.</dd>
+      <dt>규모</dt><dd>냥이 항구 Lv.200, 냥냥 정류장 1,000탄, 냥이 우체국 본편 1,000단계.</dd>
+      <dt>결과</dt><dd>냥냥 정류장은 1,000탄 모두 광고와 아이템 없이 깨지는지, 냥이 우체국은 1,000단계 모두 저장한 해답으로 깨지는지 검사로 확인합니다. 냥이 항구는 규칙 검사 360개를 통과합니다.</dd>
+    </dl>
+
+    <figure class="dgf">
+      <p class="fig-title">전체 구조</p>
+      <div class="fig-scroll">
+        <svg class="dg dg-wide" viewBox="0 0 1000 340" role="img" aria-label="AI 에이전트는 명령 파일에 명령을 적고, Unity 에디터 안의 하네스가 그 명령으로 게임을 재생하고 시간을 빨리 감고 캡처를 찍은 뒤 결과 로그와 끝 코드를 남깁니다. 규칙만 바뀌면 에이전트는 Unity 없이 검사 도구를 돌립니다. 게임 코드는 Unity를 참조하지 않는 규칙 코드와 그것을 그리는 화면 코드로 나뉩니다.">
+          <defs>
+            <marker id="gm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+            <marker id="gm-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-accent"/></marker>
+          </defs>
+
+          <rect class="box-strong" x="20" y="40" width="200" height="260" rx="6"/>
+          <text class="t-b" x="36" y="66">AI 에이전트</text>
+          <text class="t-s" x="36" y="92">Claude</text>
+          <text class="t-s" x="36" y="132">명령을 적고</text>
+          <text class="t-s" x="36" y="154">결과 로그와 캡처를 읽고</text>
+          <text class="t-s" x="36" y="176">코드를 고침</text>
+          <text class="t-m" x="36" y="284">마우스를 쓰지 않음</text>
+
+          <line class="edge-accent" x1="220" y1="110" x2="298" y2="110" marker-end="url(#gm-ah-a)"/>
+          <text class="t-m" x="259" y="100" text-anchor="middle">명령 파일</text>
+          <line class="edge" x1="298" y1="146" x2="222" y2="146" marker-end="url(#gm-ah)"/>
+          <text class="t-m" x="259" y="166" text-anchor="middle">로그·캡처</text>
+          <line class="edge-accent" x1="220" y1="246" x2="298" y2="246" marker-end="url(#gm-ah-a)"/>
+          <text class="t-m" x="259" y="236" text-anchor="middle">검사 실행</text>
+
+          <rect class="box" x="300" y="40" width="300" height="140" rx="6"/>
+          <text class="t-b" x="316" y="66">하네스 (Unity 에디터 안)</text>
+          <rect class="inner-accent" x="316" y="80" width="268" height="40" rx="4"/>
+          <text class="t-r" x="330" y="105">재생, 레벨 이동, 시간 빨리 감기, 캡처</text>
+          <rect class="inner" x="316" y="128" width="268" height="40" rx="4"/>
+          <text class="t-r" x="330" y="153">끝 코드 0 정상 · 1 실패 · 2 진행 · 3 닫힘</text>
+
+          <rect class="box" x="300" y="200" width="300" height="100" rx="6"/>
+          <text class="t-b" x="316" y="226">검사 도구 (.NET, Unity 없음)</text>
+          <text class="t-s" x="316" y="252">규칙 검사, 판 1,000개 풀이 확인</text>
+          <text class="t-s" x="316" y="274">레벨별 진행 시간과 계획 비교</text>
+
+          <line class="edge" x1="600" y1="110" x2="678" y2="110" marker-end="url(#gm-ah)"/>
+          <text class="t-m" x="639" y="100" text-anchor="middle">재생</text>
+          <line class="edge" x1="600" y1="250" x2="678" y2="196" marker-end="url(#gm-ah)"/>
+          <text class="t-m" x="646" y="244" text-anchor="middle">컴파일</text>
+
+          <rect class="box-strong" x="680" y="40" width="300" height="260" rx="6"/>
+          <text class="t-b" x="696" y="66">게임 코드</text>
+          <rect class="inner" x="696" y="80" width="268" height="58" rx="4"/>
+          <text class="t-r" x="710" y="104">화면 (View)</text>
+          <text class="t-s" x="710" y="126">Unity, URP. 규칙을 그리기만 함</text>
+          <line class="edge" x1="830" y1="138" x2="830" y2="164" marker-end="url(#gm-ah)"/>
+          <rect class="inner-accent" x="696" y="166" width="268" height="58" rx="4"/>
+          <text class="t-r" x="710" y="190">규칙 (Core)</text>
+          <text class="t-s" x="710" y="212">순수 C#, Unity 참조 금지</text>
+          <text class="t-s" x="696" y="256">수치는 표 파일(CSV)</text>
+          <text class="t-s" x="696" y="278">단계는 생성 도구가 만든 파일</text>
+        </svg>
+      </div>
+      <p class="scroll-hint">옆으로 밀면 전체 도식을 볼 수 있습니다.</p>
+      <figcaption>에이전트는 Unity 화면을 직접 누르지 않고, 하네스가 읽는 명령 파일에 명령을 적은 뒤 결과 로그와 캡처를 읽습니다. 규칙만 바뀐 경우에는 Unity를 켜지 않고 검사 도구로 먼저 확인합니다.</figcaption>
+    </figure>
+
+    <h3 class="sub-h">냥이 항구: 고양이 초밥 공장 경영 게임</h3>
+    <p class="ctx">빈 땅에서 부지를 사고, 사장 고양이가 손으로 밥을 짓는 작업대 하나로 시작합니다. 직원과 기계를 들이면 흙길 마을이 포장도로가 깔린 항구 도시로 커집니다. 주문은 처음에 사장이 자전거로 직접 배달하고, 오토바이부터 대형 트럭까지 차와 기사, 주차장을 사서 늘립니다. 가는 시간과 오는 시간은 실제 길과 차의 속도로 계산해 보여 줍니다. 규칙 코드 8,248줄, 화면 코드 29,584줄입니다.</p>
+    <figure class="shot-row">
+      <img loading="lazy" src="img/game-cf-1-land.jpg" width="360" height="780" alt="냥이 항구 시작 화면, 부지를 사기 전의 빈 땅">
+      <img loading="lazy" src="img/game-cf-2-bench.jpg" width="360" height="780" alt="사장 고양이가 밥을 짓는 창업 작업대">
+      <img loading="lazy" src="img/game-cf-4-earth.jpg" width="360" height="780" alt="흙길 마을에서 자전거로 배달하는 장면">
+      <img loading="lazy" src="img/game-cf-9-fleet.jpg" width="360" height="780" alt="배달 차와 주차장 목록, 차마다 도착 시간과 배달 값">
+      <figcaption>왼쪽부터 빈 땅, 창업 작업대, 흙길 배달, 배달 차와 주차장.</figcaption>
+    </figure>
+
+    <h3 class="sub-h">냥냥 정류장: 버스와 한붓 그리기를 섞은 퍼즐</h3>
+    <p class="ctx">위쪽 주차장에서 막힌 버스를 순서대로 빼고, 아래쪽에서 같은 색 고양이를 손가락으로 이어 태웁니다. 1탄부터 1,000탄까지 장애물이 차례로 섞이고, 모든 판은 광고나 아이템 없이도 깰 수 있어야 한다는 규칙을 검사로 지킵니다. 규칙 코드 13,720줄, 화면 코드 21,893줄, 테스트 코드 6,394줄이고 규칙 검사 750개를 통과합니다.</p>
+    <figure class="shot-row">
+      <img loading="lazy" src="img/game-cb-1-home.jpg" width="360" height="738" alt="냥냥 정류장 첫 화면">
+      <img loading="lazy" src="img/game-cb-2-lv1.jpg" width="360" height="738" alt="냥냥 정류장 1탄">
+      <img loading="lazy" src="img/game-cb-3-lv420.jpg" width="360" height="738" alt="냥냥 정류장 420탄, 버스가 하트 모양으로 놓인 판">
+      <img loading="lazy" src="img/game-cb-4-lv1000.jpg" width="360" height="738" alt="냥냥 정류장 1000탄">
+      <figcaption>왼쪽부터 첫 화면, 1탄, 420탄, 1,000탄.</figcaption>
+    </figure>
+
+    <h3 class="sub-h">냥이 우체국: 고양이 소포를 출구로 보내는 퍼즐</h3>
+    <p class="ctx">소포를 어느 끝에서 잡아도 손가락을 따라 움직이게 하는 조작을 먼저 다듬었습니다. 얼음, 자물쇠와 열쇠, 큰 소포가 단계마다 하나씩 나오고, 본편 1,000단계는 100단계씩 지역 10곳으로 나뉩니다. 단계는 생성 도구가 계획표대로 만들고 해답을 함께 저장해 검사합니다. 하루 한 번 같은 판으로 겨루는 오늘의 배달 대회를 넣었고, 순위 서버는 Supabase용으로 준비했습니다.</p>
+    <figure class="shot-row">
+      <img loading="lazy" src="img/game-mt-1-exit.jpg" width="360" height="675" alt="냥이 우체국 3단계, 같은 색과 폭의 출구">
+      <img loading="lazy" src="img/game-mt-2-big.jpg" width="360" height="675" alt="냥이 우체국 8단계, 큰 소포">
+      <img loading="lazy" src="img/game-mt-3-ice.jpg" width="360" height="675" alt="냥이 우체국 9단계, 얼음에 싸인 세로로 긴 냥이">
+      <img loading="lazy" src="img/game-mt-5-keys.jpg" width="360" height="675" alt="냥이 우체국 15단계, 열쇠와 자물쇠">
+      <figcaption>왼쪽부터 3단계(출구 맞추기), 8단계(큰 소포), 9단계(얼음), 15단계(열쇠와 자물쇠).</figcaption>
+    </figure>
+
+    <div class="p-body">
+      <div>
+        <h3>아키텍처</h3>
+        <ul class="points">
+          <li>규칙 폴더는 Unity를 참조할 수 없게 나눠, 같은 코드를 Unity 밖의 검사 도구가 그대로 컴파일해 돌립니다. 화면 코드는 규칙의 상태를 그리고 버튼 입력을 규칙에 넘기는 일만 합니다.</li>
+          <li>냥이 항구는 레벨마다 버는 돈을 모든 물건값의 기준으로 삼고, 수치를 표 파일에 둡니다. 값을 바꾸면 검사 도구가 레벨별 진행 시간을 다시 재서 계획한 날짜와 비교합니다.</li>
+          <li>냥이 우체국은 생성 도구가 계획표를 규칙대로 다시 쓰고 단계 파일과 해답을 만듭니다. 몇 번을 돌려도 같은 파일이 나옵니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>AI 개발 방식</h3>
+        <ul class="points">
+          <li>하네스는 에디터 안에서 명령 파일을 읽어 재생, 레벨 이동, 시간 빨리 감기, 캡처를 실행하고, 끝 코드로 정상, 실패한 명령, 아직 실행 중, Unity가 닫힘을 구분합니다. 에이전트는 마우스 없이 이 명령으로 화면을 확인합니다.</li>
+          <li>하네스가 실패한 명령도 정상으로 끝내고 있던 것을 찾아 고쳤습니다. 작업을 시작할 때 문서와 검사 상태를 보는 시작 검사를 만들고, 그 검사를 믿을 수 있는지는 저장소 사본을 일부러 망가뜨려 모든 경우가 걸리는지로 확인합니다.</li>
+          <li>이 작업을 모르는 확인 담당 에이전트에게 다시 보게 했을 때, 시작 검사가 12가지 경우 중 10가지를 놓친 것이 드러났습니다. 놓친 경우를 모두 고치고 테스트에 넣었습니다.</li>
+          <li>됐다고 보고하기 전에 시킨 일마다 돌린 명령의 결과나 본 화면을 증거로 남기고, 보지 못한 것은 보고 맨 앞에 적는 규칙을 세 게임 저장소의 시작 문서에 같이 두었습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>언어와 도구</h3>
+        <ul class="points">
+          <li>게임 코드와 검사 도구는 C#으로 씁니다. 규칙 코드는 Unity 게임과 .NET 검사 도구가 같은 파일을 컴파일합니다.</li>
+          <li>게임에 들어가는 그림은 Python으로 만듭니다. Blender를 Python 스크립트로 조종해 타일, 배경, 아이콘을 렌더하고, 무료(CC0) 3D 모델은 삼각형마다 색을 게임 팔레트의 가장 가까운 칸으로 옮겨 한 재질로 묶습니다.</li>
+          <li>효과음과 배경음도 Python(NumPy, SciPy)으로 합성합니다. 냥이 우체국의 배경음은 샘플 없이 코드로 작곡했습니다.</li>
+          <li>냥냥 정류장은 고치기 전과 후의 플레이 캡처를 Python 스크립트로 비교해 의도하지 않은 화면 변화를 찾습니다.</li>
+          <li>세 게임에 Unity 공식 MCP 패키지(com.unity.pipeline)를 넣고 Claude 앱에 등록했습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="사용 기술">
+      <li>Unity 6</li><li>C#</li><li>.NET</li><li>URP</li><li>UI Toolkit</li><li>uGUI</li><li>Unity MCP</li><li>Python</li><li>Blender</li><li>NumPy</li><li>SciPy</li><li>SQLite</li><li>Supabase</li><li>Android</li>
+    </ul>
+  </section>
+    <nav class="pager" aria-label="이전과 다음 페이지">
+      <a class="prev" href="#/side/cascade"><span class="pg-k">← 이전</span><span class="pg-t">외부 변화 영향 판정 엔진</span></a>
       <a class="next" href="#/side"><span class="pg-k">다음 →</span><span class="pg-t">사이드 프로젝트</span></a>
     </nav>
     <p class="kbd-hint">키보드 ← → 로 이전·다음 페이지로 이동할 수 있습니다.</p>
 </article>
+
 
 <footer class="wrap foot">
   <p class="name">노성훈</p>
