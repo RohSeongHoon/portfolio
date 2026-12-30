@@ -684,7 +684,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .shot-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .shot-two img { aspect-ratio: 4 / 3; object-fit: cover; }
 .shot.phone img { width: auto; max-width: min(100%, 420px); }
-.t-row .shot.phone img { max-width: min(100%, 240px); }
 .shot-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 28px; }
 .shot-row.two { grid-template-columns: repeat(2, minmax(0, 180px)); margin-bottom: 0; }
 .shot-row img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
@@ -750,7 +749,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     <div class="nav-group">
       <p class="nav-label">더 보기</p>
       <ul class="nav-list">
-        <li><a href="#/career">경력과 기술</a></li>
+        <li><a href="#/skills">기술</a></li>
         <li><a href="#/how">일하는 방식</a></li>
       </ul>
     </div>
@@ -764,7 +763,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <p class="role">Java·Spring Boot 백엔드 개발자 · AI 전환 (AX)</p>
       <h1>노성훈</h1>
       <p class="lede">Java와 Spring Boot로 서버를 만드는 백엔드 개발자입니다. SNS 서버에서는 개인정보 암호화와 관리자 2단계 인증을, 추천 서버에서는 채널 하나가 실패해도 응답이 나가는 구조를 만들었습니다. 애딥에서는 사내 AI 전환(AX)도 맡아 4개 서비스에 AI 에이전트 개발 환경을 만들었고, 에이전트가 낸 검사 결과가 맞는지까지 확인했습니다. 약 25명이 사용했습니다.</p>
-      <p class="career-line"><span>개발 경력 약 2년 + 창업 1년 3개월</span><span>최근: 애딥 백엔드·AI R&amp;D, 2025.12 – 2026.08</span><span>주 언어: Java (Spring Boot), Python</span></p>
+      <p class="career-line"><span>주 언어: Java (Spring Boot), Python</span></p>
     </div>
     <div class="top-side">
     <div class="contact">
@@ -813,55 +812,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <li><span class="row"><span class="i-name">여행 일정과 가계부 서버</span><span class="i-desc">JWT와 게스트 로그인을 지원하고, 일정을 여행·일·시간의 3단 구조로, 공개 범위를 3단계로 나눈 Spring Boot 서버</span><span class="i-date">2024.08 – 2024.09</span></span></li>
     </ul>
   </nav>
-
-  <section class="section" id="career">
-    <h2>경력</h2>
-    <div class="timeline">
-      <div class="t-row">
-        <p class="t-date">2025.12 – 2026.08</p>
-        <div>
-          <p class="t-title">애딥<span>백엔드·AI R&amp;D</span></p>
-          <p class="t-desc">SNS 서버, 추천 서버, 사용자 행동 분석 서버, 영상 분석 파이프라인을 개발했고 사내 AI 전환(AX)을 맡았습니다. 서비스별 내용은 <a href="#/addeep">애딥 서비스 구성</a>에 있습니다.</p>
-        </div>
-      </div>
-      <div class="t-row">
-        <p class="t-date">2025.08 – 2025.10</p>
-        <div>
-          <p class="t-title">AI 활용 앱 개발 강의<span>기획과 진행</span></p>
-          <p class="t-desc">Claude와 Cursor로 Flutter와 Supabase 앱을 만드는 강의를 기획하고 진행했습니다. 비전공자가 앱을 직접 만들어 보는 실습 위주였습니다.</p>
-        </div>
-      </div>
-      <div class="t-row">
-        <p class="t-date">2023.04 – 2024.06</p>
-        <div>
-          <p class="t-title">무봐라 보드게임카페<span>공동 창업, 대표</span></p>
-          <p class="t-desc">친구와 보드게임카페를 창업해 운영했고, 매장 운영 앱 보드요잉을 프로토타입까지 만들었습니다.</p>
-        </div>
-      </div>
-      <div class="t-row">
-        <p class="t-date">2022.12 – 2023.03</p>
-        <div>
-          <p class="t-title">언컷젬스<span>백엔드</span></p>
-          <p class="t-desc">주얼리 서비스의 후기와 이미지를 관리하는 관리자 API를 Spring Boot와 MySQL로 개발했습니다. QueryDSL 검색, Selenium 이미지 수집, Swagger 문서 작성, AWS 배포를 맡았습니다.</p>
-          <figure class="shot phone">
-            <img loading="lazy" src="img/uncutgems-app.png" width="583" height="732" alt="언컷젬스 주얼리 앱의 후기 목록 화면과 후기 작성 화면">
-            <figcaption>주얼리 앱의 후기 목록과 후기 작성 화면. 여기 보이는 후기와 이미지를 관리하는 관리자 API를 만들었습니다. 사용자 사진은 흐리게 처리했습니다.</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="t-row">
-        <p class="t-date">2022.08 – 2022.12</p>
-        <div>
-          <p class="t-title">플라브 PLAV<span>백엔드</span></p>
-          <p class="t-desc">Spring Boot와 PostgreSQL로 소셜 큐레이션 앱의 API 서버 대부분을 개발했습니다. 소셜 로그인, 휴대폰 인증, 피드, 사용자 차단, FCM 알림을 구현하고 서버를 AWS에 배포해 앱을 출시했습니다.</p>
-          <figure class="shot phone">
-            <img loading="lazy" src="img/plav-app.jpg" width="694" height="732" alt="플라브 앱의 시작 화면과 피드 화면">
-            <figcaption>앱 시작 화면과 피드 화면. 로그인, 피드, 알림 API를 만들었습니다. 사용자 사진은 흐리게 처리했습니다.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="skills">
     <h2>기술</h2>
@@ -4645,7 +4595,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   var links = Array.prototype.slice.call(document.querySelectorAll('.side-nav .nav-list a[href^="#/"], .side-nav .nav-label a[href^="#/"]'));
   var nav = document.getElementById('site-nav');
   var btn = document.querySelector('.menu-btn');
-  var onHome = { how: 'how', career: 'career', skills: 'skills' };
+  var onHome = { how: 'how', career: 'skills', skills: 'skills' };
   var legacy = { proto: 'bokiyo', rec: 'addeep/rec', vlm: 'addeep/vlm', sns: 'addeep/sns', commerce: 'addeep/commerce', 'addeep/image': 'addeep', 'addeep/act': 'addeep', 'side/travel': 'side', 'side/timer': 'side', 'side/flutter-base': 'side', 'ax/more': 'ax', 'addeep/more': 'addeep' };
   var folds = {'ax/gate': ['ax', 'ax-gate'], 'ax/limits': ['ax', 'ax-limits'], 'ax/agents': ['ax', 'ax-agents'], 'ax/review': ['ax', 'ax-review'], 'ax/planning': ['ax', 'ax-planning'], 'ax/spread': ['ax', 'ax-spread'], 'ax/honesty': ['ax', 'ax-honesty'], 'bokiyo/server': ['bokiyo', 'bokiyo-server'], 'bokiyo/kiosk': ['bokiyo', 'bokiyo-kiosk'], 'bokiyo/admin': ['bokiyo', 'bokiyo-admin'], 'bokiyo/data': ['bokiyo', 'bokiyo-data']};
   var first = true;
